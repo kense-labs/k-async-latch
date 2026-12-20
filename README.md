@@ -1,6 +1,6 @@
 # k-async-latch
 
-K0160 · 倒计数门闩 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0160 · 倒计数门闩 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 单次倒计数门闩，随 count_down 单调递减至 0 并唯一一次打开门闩，归零后拒绝多余倒计数以防下溢与重复放行。
 
@@ -11,7 +11,7 @@ K0160 · 倒计数门闩 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import async_latch;`：
 
 ```sh
-k add kense-labs/k-async-latch --version "^0.1.0"
+k add kense-labs/k-async-latch --version "^0.1.1"
 k lock
 k audit
 ```
