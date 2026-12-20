@@ -1,0 +1,8 @@
+{
+  "scope": "单次倒计数门闩，随 count_down 单调递减至 0 并唯一一次打开门闩，归零后拒绝多余倒计数以防下溢与重复放行。",
+  "domain": "剩余计数 0..5 下调用 count_down，验证归零释放标志、非负不变式与零态重复递减拒绝。",
+  "mutant": [
+    "if l.remaining <= 0 { return 1; }",
+    "if l.remaining < 0 { return 1; }"
+  ]
+}
