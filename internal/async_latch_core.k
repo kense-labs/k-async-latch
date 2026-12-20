@@ -1,4 +1,4 @@
-namespace core;
+namespace async_latch_core;
 import std;
 
 fn latch_consistent(rem: i64, open: bool) -> bool {

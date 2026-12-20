@@ -1,6 +1,6 @@
 namespace async_latch;
 import std;
-import .internal.core;
+import .internal.async_latch_core;
 
 struct Latch {
     remaining: i64  = 1,
@@ -24,5 +24,5 @@ fn count_down(l: Latch&, released_now: bool&) -> i64 {
 }
 
 fn is_consistent(l: Latch&) -> bool {
-    return core::latch_consistent(l.remaining, l.open);
+    return async_latch_core::latch_consistent(l.remaining, l.open);
 }
