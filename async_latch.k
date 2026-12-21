@@ -7,12 +7,12 @@ struct Latch {
     open:      bool = false,
 }
 
-fn latch_diagnostic(rc: i64) -> const u8[:] {
+inline fn latch_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "latch already released";
 }
 
-fn count_down(l: Latch&, released_now: bool&) -> i64 {
+inline fn count_down(l: Latch&, released_now: bool&) -> i64 {
     released_now = false;
     if l.remaining <= 0 { return 1; }
     l.remaining -= 1;
@@ -23,6 +23,6 @@ fn count_down(l: Latch&, released_now: bool&) -> i64 {
     return 0;
 }
 
-fn is_consistent(l: Latch&) -> bool {
+inline fn is_consistent(l: Latch&) -> bool {
     return async_latch_core::latch_consistent(l.remaining, l.open);
 }
