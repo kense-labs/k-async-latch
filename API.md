@@ -3,8 +3,14 @@
 建议导入名为 `async_latch`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-count_down(input, options) -> Result
-latch_diagnostic(error) -> Diagnostic
+new_latch(count: i64) -> Latch
+count_down(l: Latch&, released_now: bool&) -> i64
+count_down_by(l: Latch&, n: i64, released_now: bool&) -> i64
+is_open(l: Latch&) -> bool
+remaining_count(l: Latch&) -> i64
+is_consistent(l: Latch&) -> bool
+reset(l: Latch&, count: i64)
+latch_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |

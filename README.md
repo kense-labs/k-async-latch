@@ -32,7 +32,7 @@ Import the root module in your K source file:
 import async_latch;
 ```
 
-See [`tests/e2e.k`](tests/e2e.k) for complete runnable end-to-end examples covering normal flows, error diagnostics, and isolated replay.
+See [`tests/e2e.k`](tests/e2e.k) for complete runnable end-to-end examples covering `new_latch`, `count_down`, `count_down_by`, `is_open`, `remaining_count`, `is_consistent`, and `reset`.
 
 ## Verification & Quality Gates
 

@@ -32,7 +32,7 @@ k audit
 import async_latch;
 ```
 
-完整的可运行端到端调用示例（含正常流程、错误诊断与隔离重放）请参见 [`tests/e2e.k`](tests/e2e.k)。
+完整的可运行端到端调用示例（含 `new_latch`、`count_down`、`count_down_by`、`is_open`、`remaining_count`、`is_consistent` 与 `reset`）请参见 [`tests/e2e.k`](tests/e2e.k)。
 
 ## 测试覆盖率与形式化验证
 

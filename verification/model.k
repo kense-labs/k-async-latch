@@ -25,4 +25,11 @@ fn main() {
             k += 1;
         }
     }
+    var lx = async_latch::new_latch(3);
+    var relx = false;
+    let ex_ok = !async_latch::is_open(lx) && async_latch::remaining_count(lx) == 3
+        && async_latch::count_down_by(lx, 3, relx) == 0 && relx && async_latch::is_open(lx)
+        && async_latch::is_consistent(lx);
+    async_latch::reset(lx, 1);
+    law(k, true, ex_ok, ex_ok && !async_latch::is_open(lx) && async_latch::remaining_count(lx) == 1);
 }
