@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `ad9aca0284679e0faf55a5b3a89f725b791045c0`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `a587d2805b27c7085a927a8a52e7f29c69f9491a`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为单次倒计数门闩，随 count_down 单调递减至 0 并唯一一次打开门闩，归零后拒绝多余倒计数以防下溢与重复放行。
-- [独立判据及枚举](model.k) 生成 20 个观察值，期望为真的有 10 个，为假的有 10 个。
+- [独立判据及枚举](model.k) 生成 21 个观察值，期望为真的有 11 个，为假的有 10 个。
 - 输入边界为剩余计数 0..5 下调用 count_down，验证归零释放标志、非负不变式与零态重复递减拒绝。
-- 契约文件 SHA-256 为 `f7c74131ba725ae1ee6230ead28d70fe42e1831f88a67adc2778fef42401ecc5`。
+- 契约文件 SHA-256 为 `d3b29e1352966530687ae56f6d2e64df194320deedccba3112e872089d8cffd5`。
 
 ## 结果
 
 ```text
-states: 39 generated, 20 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=19 Evaluate=19
-VERDICT: PASS
 states: 41 generated, 21 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=20 Evaluate=20
+VERDICT: PASS
+states: 43 generated, 22 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=21 Evaluate=21
 VERDICT: PASS
 ```
 
